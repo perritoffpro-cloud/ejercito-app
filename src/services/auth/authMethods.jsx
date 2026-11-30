@@ -1,14 +1,18 @@
 import AxiosAPI from '../../utils/axiosConfig';
 
 export async function loginUsuario(credenciales) {
-  // Simulación o petición real
-  return {
-    id: 1,
-    nombre: credenciales.email === 'oficial@ejercito.mil.pe' ? 'Oficial de Instrucción' : 'Comandante Gral. E.P.',
-    rango: 'General de Brigada',
-    rol: 'admin',
-    unidad: 'Batallón de Infantería Blindada N.° 15',
-  };
+  const response = await AxiosAPI.post('/auth/login', credenciales);
+  return response.data;
+}
+
+export async function registrarUsuario(usuarioData) {
+  const response = await AxiosAPI.post('/auth/register', usuarioData);
+  return response.data;
+}
+
+export async function obtenerEstadisticasDashboard() {
+  const response = await AxiosAPI.get('/dashboard/stats');
+  return response.data;
 }
 
 export async function subirImagen(base64Data) {
