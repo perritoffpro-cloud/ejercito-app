@@ -324,6 +324,34 @@ export const INITIAL_INSCRIPCIONES = [
   },
 ];
 
+export const INITIAL_ARMAMENTO = [
+  { id: 1, numero_serie: 'FAL-762-08912', tipo: 'Fusil de Asalto', modelo: 'FN FAL 50-00', calibre: '7.62 x 51 mm NATO', estado_operativo: 'Asignado en Servicio', ubicacion_almacen: 'Armería de Batallón Yanag' },
+  { id: 2, numero_serie: 'FAL-762-08913', tipo: 'Fusil de Asalto', modelo: 'FN FAL 50-00', calibre: '7.62 x 51 mm NATO', estado_operativo: 'Asignado en Servicio', ubicacion_almacen: 'Armería de Batallón Yanag' },
+  { id: 3, numero_serie: 'SCAR-556-01429', tipo: 'Fusil de Asalto', modelo: 'FN SCAR-L Standard', calibre: '5.56 x 45 mm NATO', estado_operativo: 'Asignado en Servicio', ubicacion_almacen: 'Armería 31ª Brigada' },
+  { id: 4, numero_serie: 'SCAR-556-01430', tipo: 'Fusil de Asalto', modelo: 'FN SCAR-L Standard', calibre: '5.56 x 45 mm NATO', estado_operativo: 'Operativo en Armería', ubicacion_almacen: 'Armería 31ª Brigada' },
+  { id: 5, numero_serie: 'GALIL-556-07110', tipo: 'Fusil de Asalto', modelo: 'IWI Galil ACE 22', calibre: '5.56 x 45 mm NATO', estado_operativo: 'Operativo en Armería', ubicacion_almacen: 'Polvorín Central Huánuco' },
+  { id: 6, numero_serie: 'BROW-9MM-45812', tipo: 'Pistola', modelo: 'Browning BDA', calibre: '9 x 19 mm Parabellum', estado_operativo: 'Asignado en Servicio', ubicacion_almacen: 'Armería Oficiales Chorrillos' },
+  { id: 7, numero_serie: 'MAG-762-00341', tipo: 'Ametralladora', modelo: 'FN MAG 58', calibre: '7.62 x 51 mm NATO', estado_operativo: 'Operativo en Armería', ubicacion_almacen: 'Armería Pesada Regimiento 5' },
+  { id: 8, numero_serie: 'BAR-308-00918', tipo: 'Francotirador', modelo: 'Accuracy AW-308', calibre: '7.62 x 51 mm NATO', estado_operativo: 'Asignado en Servicio', ubicacion_almacen: 'Bóveda Especial Fuerzas Especiales' },
+];
+
+export const INITIAL_UNIDADES = [
+  { id: 1, codigo: 'EMCH-01', nombre: 'Escuela Militar de Chorrillos Coronel Francisco Bolognesi', tipo: 'Escuela Militar', region_militar: 'II División (Centro)', cuartel_base: 'Chorrillos, Lima' },
+  { id: 2, codigo: 'BRIG-31', nombre: '31ª Brigada de Infantería', tipo: 'Brigada', region_militar: 'II División (Centro)', cuartel_base: 'Cuartel 9 de Diciembre, Huancayo' },
+  { id: 3, codigo: 'BAT-INST-06', nombre: 'Batallón de Instrucción Militar N.º 6', tipo: 'Batallón', region_militar: 'II División (Centro)', cuartel_base: 'Cuartel Yanag, Huánuco' },
+  { id: 4, codigo: 'REG-INF-05', nombre: 'Regimiento de Infantería Motorizada N.º 5', tipo: 'Regimiento', region_militar: 'III División (Sur)', cuartel_base: 'Fuerte Bolognesi, Arequipa' },
+  { id: 5, codigo: 'COE-01', nombre: '1ª Brigada de Fuerzas Especiales (Comandos)', tipo: 'Brigada', region_militar: 'II División (Centro)', cuartel_base: 'Base Las Palmas, Surco' },
+  { id: 6, codigo: 'DIV-IV', nombre: 'Comando Especial VRAEM', tipo: 'División', region_militar: 'IV División (VRAEM)', cuartel_base: 'Pichari, Cusco' },
+];
+
+export const INITIAL_GUARDIAS = [
+  { id: 1, cadete_id: 1, efectivo: 'Luis Alberto Quispe Huamán', puesto: 'Garita Torreón Norte', fecha_servicio: '2026-11-22', turno: '00:00 - 04:00', estado: 'Cumplido con Relevo' },
+  { id: 2, cadete_id: 2, efectivo: 'Marco Antonio Rojas Vela', puesto: 'Garita Torreón Sur', fecha_servicio: '2026-11-22', turno: '04:00 - 08:00', estado: 'Cumplido con Relevo' },
+  { id: 3, cadete_id: 3, efectivo: 'Diego Armando Salazar Cruz', puesto: 'Prevención Principal', fecha_servicio: '2026-11-22', turno: '08:00 - 12:00', estado: 'Cumplido con Relevo' },
+  { id: 4, cadete_id: 4, efectivo: 'Jhon Edwin Tello Paredes', puesto: 'Polvorín Central', fecha_servicio: '2026-11-22', turno: '12:00 - 16:00', estado: 'Cumplido con Relevo' },
+  { id: 5, cadete_id: 5, efectivo: 'Carlos Eduardo Mendoza Ríos', puesto: 'Patrulla Perimétrica', fecha_servicio: '2026-11-22', turno: '16:00 - 20:00', estado: 'Programado' },
+];
+
 // Helper para sincronizar con localStorage
 export function getLocalStorageList(key, initial) {
   try {

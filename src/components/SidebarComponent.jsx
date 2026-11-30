@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Shield, Users, Dumbbell, Calendar, ClipboardCheck, LayoutDashboard, Globe, LogOut, ChevronRight } from 'lucide-react';
+import { Shield, Users, Dumbbell, Calendar, ClipboardCheck, LayoutDashboard, Globe, LogOut, ChevronRight, Crosshair, Building2, Clock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function SidebarComponent({ isOpen, onClose }) {
@@ -15,6 +15,9 @@ export default function SidebarComponent({ isOpen, onClose }) {
   const navItems = [
     { to: '/admin', label: 'Centro de Mando', icon: LayoutDashboard, end: true },
     { to: '/admin/cadetes', label: 'Cadetes Militares', icon: Users },
+    { to: '/admin/armamento', label: 'Parque de Armas', icon: Crosshair },
+    { to: '/admin/unidades', label: 'Unidades y Brigadas', icon: Building2 },
+    { to: '/admin/guardias', label: 'Rol de Guardias', icon: Clock },
     { to: '/admin/rutinas', label: 'Rutinas e Instrucción', icon: Dumbbell },
     { to: '/admin/eventos', label: 'Calendario Oficial', icon: Calendar },
     { to: '/admin/inscripciones', label: 'Admisión y Reclutas', icon: ClipboardCheck },

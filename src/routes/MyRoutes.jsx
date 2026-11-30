@@ -10,6 +10,9 @@ import PostulacionPage from '../features/public/pages/PostulacionPage';
 import LoginPage from '../features/admin/pages/LoginPage';
 import DashboardPage from '../features/admin/pages/DashboardPage';
 import CadetePage from '../features/admin/pages/CadetePage';
+import ArmamentoPage from '../features/admin/pages/ArmamentoPage';
+import UnidadPage from '../features/admin/pages/UnidadPage';
+import GuardiaPage from '../features/admin/pages/GuardiaPage';
 import RutinaPage from '../features/admin/pages/RutinaPage';
 import EventoPage from '../features/admin/pages/EventoPage';
 import InscripcionPage from '../features/admin/pages/InscripcionPage';
@@ -26,6 +29,9 @@ export default function MyRoutes() {
       <Route path="/admin" element={<PrivateRoute />}>
         <Route index element={<DashboardPage />} />
         <Route path="cadetes" element={<CadetePage />} />
+        <Route path="armamento" element={<ArmamentoPage />} />
+        <Route path="unidades" element={<UnidadPage />} />
+        <Route path="guardias" element={<GuardiaPage />} />
         <Route path="rutinas" element={<RutinaPage />} />
         <Route path="eventos" element={<EventoPage />} />
         <Route path="inscripciones" element={<InscripcionPage />} />

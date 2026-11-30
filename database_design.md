@@ -23,7 +23,28 @@ USE ejercito_bd;
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
--- TABLA 1: rangos (Escalafón Jerárquico Militar Oficial del Ejército del Perú)
+-- TABLA 1: usuarios (Control de Acceso Seguro, DNI ÚNICO y Hash Bcrypt)
+-- -----------------------------------------------------------------------------
+CREATE TABLE usuarios (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  dni          CHAR(8) NOT NULL,
+  nombre       VARCHAR(80) NOT NULL,
+  email        VARCHAR(100) NOT NULL,
+  password     VARCHAR(255) NOT NULL,
+  rol          ENUM('SuperAdmin', 'Comandante', 'Oficial Operador') NOT NULL DEFAULT 'Oficial Operador',
+  estado       ENUM('Activo', 'Inactivo', 'Suspendido') NOT NULL DEFAULT 'Activo',
+  ultimo_login DATETIME NULL,
+  created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_usuarios_dni (dni),
+  UNIQUE KEY uq_usuarios_email (email),
+  CONSTRAINT chk_usuarios_dni CHECK (dni REGEXP '^[0-9]{8}$')
+) ENGINE=InnoDB;
+
+-- -----------------------------------------------------------------------------
+-- TABLA 2: rangos (Escalafón Jerárquico Militar Oficial del Ejército del Perú)
 -- -----------------------------------------------------------------------------
 CREATE TABLE rangos (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -408,6 +429,11 @@ SELECT
 -- =============================================================================
 -- 4. CARGA DE DATOS INICIALES (SEEDS NORMALIZADOS REALISTAS)
 -- =============================================================================
+
+-- 0. Usuarios Autorizados con Hash Seguro Bcrypt y DNI Único (Password: admin1234)
+INSERT INTO usuarios (id, dni, nombre, email, password, rol, estado) VALUES
+(1, '72145830', 'Comandante Gral. E.P. Carlos Valdivia', 'admin@ejercito.mil.pe', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'SuperAdmin', 'Activo'),
+(2, '46120987', 'Mayor E.P. Rosa María Vargas',          'oficial@ejercito.mil.pe', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Comandante', 'Activo');
 
 -- 1. Escalafón Militar Oficial del Ejército del Perú
 INSERT INTO rangos (id, nombre, orden, categoria) VALUES

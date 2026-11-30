@@ -4,7 +4,10 @@ import { listarCadetes } from '../../../services/cadete/CadeteMethods';
 import { listarRutinas } from '../../../services/rutina/RutinaMethods';
 import { listarEventos } from '../../../services/evento/EventoMethods';
 import { listarInscripciones } from '../../../services/inscripcion/InscripcionMethods';
-import { Users, Dumbbell, Calendar, ClipboardCheck, ArrowUpRight, ShieldCheck, Award } from 'lucide-react';
+import { listarArmamento } from '../../../services/armamento/ArmamentoMethods';
+import { listarUnidades } from '../../../services/unidad/UnidadMethods';
+import { listarGuardias } from '../../../services/guardia/GuardiaMethods';
+import { Users, Dumbbell, Calendar, ClipboardCheck, ArrowUpRight, ShieldCheck, Award, Crosshair, Building2, Clock } from 'lucide-react';
 import Loading from '../../../components/Loading';
 
 export default function DashboardPage() {
@@ -12,6 +15,9 @@ export default function DashboardPage() {
   const [rutinas, setRutinas] = useState([]);
   const [eventos, setEventos] = useState([]);
   const [inscripciones, setInscripciones] = useState([]);
+  const [armamento, setArmamento] = useState([]);
+  const [unidades, setUnidades] = useState([]);
+  const [guardias, setGuardias] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -20,12 +26,18 @@ export default function DashboardPage() {
       listarRutinas(),
       listarEventos(),
       listarInscripciones(),
+      listarArmamento(),
+      listarUnidades(),
+      listarGuardias(),
     ])
-      .then(([c, r, e, i]) => {
+      .then(([c, r, e, i, a, u, g]) => {
         setCadetes(c || []);
         setRutinas(r || []);
         setEventos(e || []);
         setInscripciones(i || []);
+        setArmamento(a || []);
+        setUnidades(u || []);
+        setGuardias(g || []);
       })
       .catch((err) => console.error('Error al cargar dashboard:', err))
       .finally(() => setLoading(false));
@@ -106,6 +118,51 @@ export default function DashboardPage() {
             <span className="kpi-title">Rendimiento Promedio</span>
             <div className="kpi-number">{promedioGeneral}/100</div>
             <span className="kpi-subtext">Evaluación Física y Táctica</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Grid Táctico Operativo: Logística y Guardias */}
+      <div className="kpi-grid" style={{ marginTop: '-0.5rem', marginBottom: '2rem' }}>
+        <div className="kpi-card crimson-accent">
+          <div className="kpi-icon-box">
+            <Crosshair size={22} />
+          </div>
+          <div className="kpi-info">
+            <span className="kpi-title">Parque de Armamento</span>
+            <div className="kpi-number">{armamento.length}</div>
+            <Link to="/admin/armamento" className="kpi-link">
+              <span>Inventario y Calibres</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="kpi-card blue-accent">
+          <div className="kpi-icon-box">
+            <Building2 size={22} />
+          </div>
+          <div className="kpi-info">
+            <span className="kpi-title">Unidades y Brigadas</span>
+            <div className="kpi-number">{unidades.length}</div>
+            <Link to="/admin/unidades" className="kpi-link">
+              <span>Comandos y Divisiones</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="kpi-card gold-accent">
+          <div className="kpi-icon-box">
+            <Clock size={22} />
+          </div>
+          <div className="kpi-info">
+            <span className="kpi-title">Rol de Guardias Activas</span>
+            <div className="kpi-number">{guardias.length}</div>
+            <Link to="/admin/guardias" className="kpi-link">
+              <span>Puestos y Turnos 24H</span>
+              <ArrowUpRight size={14} />
+            </Link>
           </div>
         </div>
       </div>
