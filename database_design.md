@@ -1,4 +1,3 @@
-```sql
 -- =============================================================================
 -- SISTEMA INTEGRAL : CENTRO DE MANDO Y CONTROL OPERATIVO · EJÉRCITO DEL PERÚ
 -- BASE DE DATOS    : ejercito_bd (Relacional Enterprise Normalizada en 3FN)
@@ -523,4 +522,3 @@ INSERT INTO inscripciones (id, nombres, apellidos, dni, fecha_nacimiento, telefo
 (2, 'María Elena',   'Alvarado Quispe','76543218', '2006-08-20', '912345678', 'Jr. Junín 567, Trujillo',       165, 58.0, 'Apto',      82, 'Aprobado'),
 (3, 'Kevin David',   'Cóndor Flores',  '73456789', '2005-11-05', '945678123', 'Calle San Martín 890, Arequipa', 180, 75.0, 'Pendiente', 70, 'Pendiente'),
 (4, 'Lucía Beatriz', 'Lara Silva',     '79123456', '2006-02-14', '978123456', 'Av. Bolognesi 432, Cusco',       168, 60.0, 'Pendiente', 75, 'Pendiente');
-```
